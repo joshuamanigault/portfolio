@@ -2,6 +2,7 @@ import Link from "next/link";
 import { GitHubContributions } from "@/components/github-contributions";
 import { Experience } from "@/components/experience";
 import { ProjectShowcase } from "@/components/project-showcase";
+import { SpotifyStatus } from "@/components/spotify-status";
 import { projects } from "@/data/projects";
 
 export default async function HomePage() {
@@ -54,6 +55,7 @@ export default async function HomePage() {
         <ProjectShowcase projects={projects} />
       </section>
       <GitHubContributions />
+      <SpotifyStatus />
     </div>
   );
 }
