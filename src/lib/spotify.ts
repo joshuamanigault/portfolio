@@ -15,6 +15,8 @@ interface SpotifyItem {
   external_urls?: { spotify?: string };
 }
 
+const REQUEST_TIMEOUT = 5_000;
+
 let cachedToken: { value: string; expiresAt: number } | undefined;
 
 async function getAccessToken(): Promise<string> {
@@ -39,6 +41,7 @@ async function getAccessToken(): Promise<string> {
       refresh_token: refreshToken,
     }),
     cache: "no-store",
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT),
   });
   if (!response.ok) {
     // A 400 here usually means the refresh token expired (they last 6 months).
@@ -57,6 +60,7 @@ async function getPlayer(path: string, token: string) {
   const response = await fetch(`https://api.spotify.com/v1/me/player/${path}`, {
     headers: { Authorization: `Bearer ${token}` },
     cache: "no-store",
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT),
   });
   if (response.status === 204) return null; // Nothing is playing.
   if (!response.ok) throw new Error(`Spotify request failed (${response.status})`);
