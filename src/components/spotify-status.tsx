@@ -12,21 +12,32 @@ const labels: Record<Status["status"], string> = {
   unavailable: "Spotify is unavailable right now",
 };
 
+// Keep showing the last known track through failures, without claiming it's still playing.
+function mergeStatus(previous: Status | null, next: Status): Status {
+  if (next.status === "unavailable" && previous && "track" in previous) {
+    return { status: "last-played", track: previous.track };
+  }
+  return next;
+}
+
 export function SpotifyStatus() {
   const [data, setData] = useState<Status | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
 
+    const apply = (next: Status) => {
+      if (!controller.signal.aborted) setData((previous) => mergeStatus(previous, next));
+    };
+
     const update = async () => {
       if (document.hidden) return;
       try {
         const response = await fetch("/api/spotify", { signal: controller.signal });
         if (!response.ok) throw new Error("Spotify status request failed");
-        const next: Status = await response.json();
-        if (!controller.signal.aborted) setData(next);
+        apply(await response.json());
       } catch {
-        if (!controller.signal.aborted) setData({ status: "unavailable" });
+        apply({ status: "unavailable" });
       }
     };
 
