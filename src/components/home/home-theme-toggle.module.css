@@ -1,0 +1,83 @@
+.button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+  border-radius: 50%;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    scale 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:active {
+  scale: 0.94;
+}
+
+/* One shape: the moon bites into the sun while it turns. */
+.icon {
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+  rotate: 0deg;
+}
+
+.disc {
+  r: 4.5px;
+}
+
+.bite {
+  translate: 14px -10px;
+}
+
+.rays {
+  transform-origin: 12px 12px;
+}
+
+:global(.dark) .icon {
+  rotate: -40deg;
+}
+
+:global(.dark) .disc {
+  r: 8px;
+}
+
+:global(.dark) .bite {
+  translate: 0 0;
+}
+
+:global(.dark) .rays {
+  opacity: 0;
+  scale: 0.4;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--panel);
+  }
+}
+
+/* next-themes switches every transition off while the theme changes, with !important.
+   The icon has to keep its own, or the sun would jump to the moon. */
+@media (prefers-reduced-motion: no-preference) {
+  .icon {
+    transition: rotate 0.7s var(--ease-out) !important;
+  }
+
+  .disc {
+    transition: r 0.7s var(--ease-out) !important;
+  }
+
+  .bite {
+    transition: translate 0.7s var(--ease-out) !important;
+  }
+
+  .rays {
+    transition:
+      scale 0.5s var(--ease-out),
+      opacity 0.25s !important;
+  }
+}

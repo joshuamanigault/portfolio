@@ -1,29 +1,34 @@
 type ProjectCategory = "web" | "mobile" | "backend" | "fullstack" | "other";
 
+export interface ProjectDemo {
+  src: string;
+  poster: string;
+  /** Where playback starts, in seconds. The poster is this frame. */
+  start: number;
+  /** CSS aspect-ratio of the video. */
+  aspectRatio: string;
+  caption: string;
+  /** Phones show only the left side, so small text stays readable. */
+  cropOnPhones?: boolean;
+}
+
 export interface Project {
   title: string;
   slug: string;
   description: string;
-  highlight: string;
   techStack: string[];
   githubUrl?: string;
   liveUrl?: string;
   images: string[];
-  videoUrl?: string;
+  demo?: ProjectDemo;
+  /** Shown on the project page when there is no demo. */
+  screenshot?: { src: string; width: number; height: number; alt: string };
   category: ProjectCategory;
+  /** YYYY or YYYY-MM. Only the year is shown. */
   dates: {
     started: string;
     completed?: string;
   };
-}
-
-export interface Experience {
-  role: string;
-  company: string;
-  dateRange: string;
-  description: string;
-  logoSrc?: string;
-  logoAlt?: string;
 }
 
 export interface SiteConfig {
@@ -37,6 +42,7 @@ export interface SiteConfig {
   socials: {
     github: string;
     linkedin: string;
+    tiktok: string;
     email: string;
   };
 }

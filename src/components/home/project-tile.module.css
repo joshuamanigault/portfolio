@@ -1,0 +1,148 @@
+/* Each card has one colour and one text colour. The pill swaps them, so its words look cut out. */
+/* The link stays put while the card tilts, so the hover can't flicker at its edges. */
+.link {
+  display: block;
+  border-radius: 18px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  height: 430px;
+  padding: 20px 22px 0;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--text);
+  overflow: hidden;
+  transition:
+    rotate 0.4s var(--spring),
+    scale 0.4s var(--spring);
+}
+
+.small {
+  height: 330px;
+}
+
+.maroon {
+  --card: #8c1d40;
+  --text: #fff;
+}
+
+.lilac {
+  --card: #c9b8e8;
+  --text: #2a1c4d;
+}
+
+.yellow {
+  --card: #f5b536;
+  --text: #33220a;
+}
+
+:global(.dark) .maroon {
+  --card: #7d1f3d;
+}
+
+:global(.dark) .lilac {
+  --card: #b3a2d4;
+  --text: #241842;
+}
+
+:global(.dark) .yellow {
+  --card: #e3a532;
+  --text: #2e1f09;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.fact {
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--text);
+  color: var(--card);
+}
+
+.name {
+  margin-top: 14px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 23px;
+  text-wrap: pretty;
+}
+
+.media {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  /* Runs a little past the card, so the hover never shows a gap below it. */
+  margin: 16px 0 -4px;
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  translate: 0 10px;
+  transition: translate 0.45s var(--spring);
+}
+
+.media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  outline: 1px solid var(--edge);
+  outline-offset: -1px;
+}
+
+/* No background of its own, so it stands on the card and runs off the bottom. */
+.cutout {
+  border-radius: 0;
+}
+
+.cutout::after {
+  display: none;
+}
+
+.cutout img {
+  width: 240px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* The card tilts to the right: bottom left up, bottom right down. The media tilts with it and rises. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .link:hover .tile {
+    rotate: 0.6deg;
+    scale: 1.015;
+  }
+
+  .link:hover .media {
+    translate: 0 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .tile {
+    height: 340px;
+    padding-inline: 20px;
+  }
+}

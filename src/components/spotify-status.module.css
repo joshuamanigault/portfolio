@@ -1,0 +1,137 @@
+/* A fixed height, so nothing below moves when the status arrives or changes. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 132px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.card:has(.cover) {
+  padding-right: 132px;
+}
+
+/* Never cropped: a cover that isn't square is fitted inside instead. */
+.cover {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 21px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Spotify keeps its green for black or white backgrounds, and 21px is its minimum size. */
+.icon {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  color: #000;
+}
+
+:global(.dark) .icon {
+  color: #fff;
+}
+
+.bars {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  margin-left: 2px;
+  color: #50b050;
+}
+
+:global(.dark) .bars {
+  color: #4aba5a;
+}
+
+.bars span {
+  width: 3px;
+  border-radius: 1px;
+  background: currentColor;
+  transform-origin: bottom;
+  scale: 1 var(--rest);
+  animation: bounce var(--beat) ease-in-out infinite alternate;
+}
+
+.bars span:nth-child(1) {
+  --rest: 0.5;
+  --beat: 0.52s;
+}
+
+.bars span:nth-child(2) {
+  --rest: 1;
+  --beat: 0.38s;
+}
+
+.bars span:nth-child(3) {
+  --rest: 0.7;
+  --beat: 0.61s;
+}
+
+.bars span:nth-child(4) {
+  --rest: 0.4;
+  --beat: 0.45s;
+}
+
+@keyframes bounce {
+  from {
+    scale: 1 0.25;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}
+
+.title {
+  display: -webkit-box;
+  margin-top: 4px;
+  overflow: hidden;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.detail {
+  flex: none;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 880px) {
+  .cover {
+    border-radius: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bars span {
+    animation: none;
+  }
+}

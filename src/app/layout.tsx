@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import { SiteHeader } from "@/components/site-header";
-import { Footer } from "@/components/footer";
+import { CardTransition } from "@/components/card-transition";
 import { ThemeProvider } from "@/components/theme-provider";
 import { siteConfig } from "@/data/site";
 import { Analytics } from '@vercel/analytics/next';
@@ -68,7 +67,7 @@ export default function RootLayout({
     sameAs: [
       siteConfig.socials.github,
       siteConfig.socials.linkedin,
-      "https://www.tiktok.com/@joshdoescode",
+      siteConfig.socials.tiktok,
     ],
   };
 
@@ -85,15 +84,8 @@ export default function RootLayout({
             __html: JSON.stringify(personSchema).replace(/</g, "\\u003c"),
           }}
         />
-        <ThemeProvider>
-          <div className="flex min-h-[100dvh] flex-col">
-            <SiteHeader />
-            <main id="main-content" className="flex-1">
-              {children}
-            </main>
-            <Footer />
-          </div>
-        </ThemeProvider>
+        <ThemeProvider>{children}</ThemeProvider>
+        <CardTransition />
         <Analytics />
       </body>
     </html>

@@ -2,14 +2,23 @@ export interface SpotifyTrack {
   title: string;
   artist: string;
   url: string | null;
+  /** The album or podcast cover, straight from Spotify. */
+  artwork: string | null;
 }
 
 export type SpotifyStatus =
-  | { status: "playing" | "last-played"; track: SpotifyTrack }
+  | { status: "playing"; track: SpotifyTrack }
   | { status: "idle" | "unavailable" };
+
+interface SpotifyImage {
+  url: string;
+  width: number | null;
+}
 
 interface SpotifyItem {
   name: string;
+  album?: { images?: SpotifyImage[] };
+  images?: SpotifyImage[]; // Podcast episodes carry their own cover.
   artists?: { name: string }[];
   show?: { name: string }; // Podcast episodes have a show instead of artists.
   external_urls?: { spotify?: string };
@@ -67,15 +76,22 @@ async function getPlayer(path: string, token: string) {
   return response.json();
 }
 
+/** The smallest cover that stays sharp at 100px on a high-density screen. */
+function pickArtwork(images: SpotifyImage[] = []): string | null {
+  const bySize = [...images].sort((a, b) => (a.width ?? 0) - (b.width ?? 0));
+  return (bySize.find(({ width }) => (width ?? 0) >= 200) ?? bySize.at(-1))?.url ?? null;
+}
+
 function toTrack(item: SpotifyItem): SpotifyTrack {
   return {
     title: item.name,
     artist: item.artists?.map(({ name }) => name).join(", ") ?? item.show?.name ?? "",
     url: item.external_urls?.spotify ?? null,
+    artwork: pickArtwork(item.album?.images ?? item.images),
   };
 }
 
-/** What the site owner is listening to, falling back to their last played track. */
+/** What the site owner is listening to right now. Paused counts as idle. */
 export async function getSpotifyStatus(): Promise<SpotifyStatus> {
   try {
     const token = await getAccessToken();
@@ -87,10 +103,7 @@ export async function getSpotifyStatus(): Promise<SpotifyStatus> {
     if (current?.is_playing && current.item) {
       return { status: "playing", track: toTrack(current.item) };
     }
-
-    const recent = await getPlayer("recently-played?limit=1", token);
-    const last = recent?.items?.[0]?.track;
-    return last ? { status: "last-played", track: toTrack(last) } : { status: "idle" };
+    return { status: "idle" };
   } catch (error) {
     console.error(error);
     return { status: "unavailable" };

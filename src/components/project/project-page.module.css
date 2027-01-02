@@ -1,0 +1,400 @@
+/* The homepage's two columns, with its tokens from .home in home.module.css. */
+.wrap {
+  --panel-strong: #e9e9e9;
+  --on-ink: #fff;
+
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  column-gap: 56px;
+  align-items: start;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+}
+
+:global(.dark) .wrap {
+  --panel-strong: #282828;
+  --on-ink: #121212;
+}
+
+/* The bar and the side share the left column. They are separate so that on phones the
+   bar comes first and the links come after the footage. */
+.bar,
+.side {
+  position: sticky;
+  top: 48px;
+  grid-row: 1 / span 3;
+  grid-column: 1;
+}
+
+.bar {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+}
+
+.side {
+  top: 120px;
+  margin-top: 72px;
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  margin-left: -10px;
+  padding: 0 12px 0 10px;
+  border-radius: 22px;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back svg {
+  width: 18px;
+  height: 18px;
+  transition: translate 0.2s var(--ease-out);
+}
+
+/* The homepage card, now a header. Its colours come from project-tile.module.css. */
+.hero {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.header {
+  padding: 20px 22px 24px;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--text);
+}
+
+/* For a project without a card of its own. */
+.neutral {
+  --card: var(--panel);
+  --text: var(--ink);
+}
+
+.title {
+  margin-top: 20px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 44px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.tagline {
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 25px;
+  text-wrap: pretty;
+}
+
+.footage {
+  margin-top: 14px;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  border-radius: 12px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.frame video:fullscreen {
+  object-fit: contain;
+}
+
+.screenshot {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  outline: 1px solid var(--edge);
+  outline-offset: -1px;
+  pointer-events: none;
+}
+
+.footage figcaption {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.footage figcaption span {
+  margin-right: auto;
+}
+
+.footage button {
+  flex: none;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.footage button:last-child {
+  margin-right: -8px;
+}
+
+/* Neutral, so the project's colour stays in the header. The first link is the main one. */
+.actions {
+  display: grid;
+  gap: 8px;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 22px;
+  background: var(--panel);
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.action:first-child {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.action svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.built {
+  margin-top: 32px;
+}
+
+.built p {
+  text-wrap: pretty;
+}
+
+.built p + p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+/* 17px on 28px lines, about 74 characters wide at most. */
+.text {
+  grid-row: 2;
+  grid-column: 2;
+  max-width: 560px;
+  margin-top: 48px;
+  font-size: 17px;
+  line-height: 28px;
+  text-wrap: pretty;
+}
+
+.text section + section {
+  margin-top: 48px;
+}
+
+.text p + p {
+  margin-top: 12px;
+}
+
+.steps {
+  display: grid;
+  gap: 14px;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* In the style of the homepage's Earlier row, but nothing is cut short. */
+.next {
+  grid-row: 3;
+  grid-column: 2;
+  margin-top: 56px;
+}
+
+.nextTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nextTop h2 {
+  margin-bottom: 0;
+}
+
+.all {
+  margin-right: -8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+  transition: background 0.15s;
+}
+
+.nextRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 4px -10px 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 22px;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nextRow b {
+  flex: none;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.year {
+  flex: none;
+  margin-left: auto;
+  padding-left: 8px;
+}
+
+@media (hover: hover) {
+  .back:hover,
+  .footage button:hover,
+  .all:hover,
+  .nextRow:hover {
+    background: var(--panel);
+  }
+
+  .back:hover svg {
+    translate: -3px 0;
+  }
+
+  .action:hover {
+    background: var(--panel-strong);
+  }
+
+  .action:first-child:hover {
+    background: var(--soft);
+  }
+}
+
+@media (pointer: coarse) {
+  .footage button,
+  .all {
+    padding-block: 12px;
+  }
+
+  .nextRow {
+    padding-block: 11px;
+  }
+}
+
+/* One column: header, footage, links, text, built with, next. */
+@media (max-width: 880px) {
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bar {
+    position: static;
+  }
+
+  .side {
+    display: contents;
+  }
+
+  .header {
+    margin-top: 12px;
+  }
+
+  .links {
+    margin-top: 32px;
+  }
+
+  .built {
+    order: 1;
+    max-width: 560px;
+    margin-top: 48px;
+    font-size: 17px;
+    line-height: 28px;
+  }
+
+  .next {
+    order: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .wrap {
+    padding: 16px 20px 48px;
+  }
+
+  .header {
+    padding: 20px 20px 22px;
+  }
+
+  .title {
+    margin-top: 18px;
+    font-size: 34px;
+    line-height: 38px;
+  }
+
+  .links {
+    margin-top: 28px;
+  }
+
+  /* Screen recordings with small text keep their left side and lose their right. */
+  .cropped {
+    aspect-ratio: 5 / 4;
+  }
+
+  .cropped video {
+    object-position: left;
+  }
+
+  .nextRow {
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+
+  .nextTagline {
+    order: 1;
+    width: 100%;
+  }
+}

@@ -1,61 +1,70 @@
-import Link from "next/link";
+import type { Viewport } from "next";
+import { AsciiHorse } from "@/components/ascii-horse";
 import { GitHubContributions } from "@/components/github-contributions";
-import { Experience } from "@/components/experience";
-import { ProjectShowcase } from "@/components/project-showcase";
-import { SpotifyStatus } from "@/components/spotify-status";
-import { projects } from "@/data/projects";
+import { EarlierRow } from "@/components/home/earlier-row";
+import { HomeSidebar } from "@/components/home/home-sidebar";
+import { ProjectTile } from "@/components/home/project-tile";
+import styles from "@/components/home/home.module.css";
+import { earlierProjects, featuredProjects } from "@/data/home";
+import { figtree } from "@/lib/fonts";
+import { cn } from "@/lib/utils";
 
-export default async function HomePage() {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#121212" },
+  ],
+};
+
+export default function HomePage() {
+  const [lead, ...others] = featuredProjects;
+
   return (
-    <div className="container-main home-page">
-      <header className="mb-10">
-        <div className="home-intro text-muted-foreground">
-          <p>
-            I&apos;m currently a junior studying Computer Science at Arizona State
-            University.
-          </p>
-          <p>
-            I currently work as a Student Researcher at The Luminosity Lab, assiting in
-            the development of an innovative educational robotics platform. Previously, I
-            interned as a Software Engineer at Raytheon where I utilized C++ to support
-            and enhance hardware test stations, as well as develop an internal automation
-            tool to streamline reporting processes using Python.
-          </p>
-          <p>
-            I also{" "}
-            <a
-              href="https://www.tiktok.com/@joshdoescode"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-foreground underline underline-offset-4 transition-colors"
-            >
-              make CS videos
-            </a>{" "}
-            and build projects like{" "}
-            <Link
-              href="/projects/asu-professorview"
-              className="hover:text-foreground underline underline-offset-4 transition-colors"
-            >
-              ASU ProfessorView
-            </Link>
-            , a browser extension that brings professor reviews directly into ASU&apos;s
-            class search. Beyond coding, I co-founded It Starts With Us, a volunteer
-            organization supporting students through tutoring and mentorship.
-          </p>
-        </div>
-      </header>
-      <section id="work" className="home-section" aria-labelledby="work-heading">
-        <h2
-          id="work-heading"
-          className="text-foreground mb-8 text-base font-medium tracking-[-0.01em]"
-        >
-          work
-        </h2>
-        <Experience />
-        <ProjectShowcase projects={projects} />
-      </section>
-      <GitHubContributions />
-      <SpotifyStatus />
+    <div className={cn(figtree.className, styles.home)}>
+      <div className={styles.wrap}>
+        <HomeSidebar />
+
+        <main id="main-content" className={styles.feed}>
+          {/* The project pages link back to /#projects. */}
+          <section
+            id="projects"
+            className={styles.projects}
+            aria-labelledby="projects-heading"
+          >
+            <h2 id="projects-heading" className={styles.heading}>
+              Projects
+            </h2>
+            <ProjectTile project={lead} />
+            <div className={styles.pair}>
+              {others.map((project) => (
+                <ProjectTile key={project.name} project={project} size="small" />
+              ))}
+            </div>
+          </section>
+
+          <section aria-labelledby="building-heading">
+            <h2 id="building-heading" className={styles.heading}>
+              Building
+            </h2>
+            <GitHubContributions />
+          </section>
+
+          <section aria-labelledby="earlier-heading">
+            <h2 id="earlier-heading" className={styles.heading}>
+              Earlier
+            </h2>
+            {earlierProjects.map((project) => (
+              <EarlierRow key={project.name} project={project} />
+            ))}
+          </section>
+
+          <div className={styles.feedEnd}>
+            <div className={styles.feedHorse}>
+              <AsciiHorse />
+            </div>
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

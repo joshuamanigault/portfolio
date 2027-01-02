@@ -2,16 +2,31 @@
 
 import { useEffect, useRef } from "react";
 
-export function ViewportVideo({ src, label }: { src: string; label: string }) {
+interface ViewportVideoProps {
+  src: string;
+  label: string;
+  poster?: string;
+  /** Keep the video still for people who prefer reduced motion. */
+  pauseForReducedMotion?: boolean;
+}
+
+export function ViewportVideo({
+  src,
+  label,
+  poster,
+  pauseForReducedMotion = false,
+}: ViewportVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let inView = false;
     const updatePlayback = () => {
-      if (inView && !document.hidden) {
+      const still = pauseForReducedMotion && reducedMotion.matches;
+      if (inView && !document.hidden && !still) {
         // Autoplay policies can reject play(); keep that rejection handled.
         void video.play().catch(() => {});
       } else {
@@ -29,18 +44,21 @@ export function ViewportVideo({ src, label }: { src: string; label: string }) {
 
     observer.observe(video);
     document.addEventListener("visibilitychange", updatePlayback);
+    reducedMotion.addEventListener("change", updatePlayback);
 
     return () => {
       observer.disconnect();
       document.removeEventListener("visibilitychange", updatePlayback);
+      reducedMotion.removeEventListener("change", updatePlayback);
       video.pause();
     };
-  }, [src]);
+  }, [src, pauseForReducedMotion]);
 
   return (
     <video
       ref={videoRef}
       src={src}
+      poster={poster}
       muted
       loop
       playsInline
